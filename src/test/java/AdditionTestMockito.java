@@ -1,25 +1,32 @@
 import MQL.Mockito.IAddition;
 import org.junit.jupiter.api.Test;
+
+
+import org.mockito.Mock;
+
+
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+
 public class AdditionTestMockito {
+
+    @Mock
+    private IAddition additionMock;
 
     @Test
     public void testAdditionAvecMock() {
 
-        // Création mock
-        IAddition additionMock = mock(IAddition.class);
-
-        // Simulation du comportement
+        // Définition du comportement attendu
         when(additionMock.add(10, 20)).thenReturn(30);
 
-        // Test
+        // Appel de la méthode
         int result = additionMock.add(10, 20);
 
+        // Vérification de la valeur
         assertEquals(30, result);
 
-        // Vérification que add() a été appelé
+        // Vérification que add() a bien été appelé
         verify(additionMock).add(10, 20);
     }
 }
